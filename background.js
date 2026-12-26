@@ -151,12 +151,31 @@
   run();
   canvas.classList.add("is-lit");
 
-  addEventListener("pointermove", (event) => {
-    target[0] = (event.clientX / innerWidth) * 2 - 1;
-    target[1] = 1 - (event.clientY / innerHeight) * 2;
+  // Position in the shader's units, from the centre of the screen.
+  function place(x, y) {
     const width = canvas.clientWidth, height = canvas.clientHeight, unit = Math.sqrt(width * height);
-    wake.move((event.clientX - width / 2) / unit, (height / 2 - event.clientY) / unit);
+    return [(x - width / 2) / unit, (height / 2 - y) / unit];
+  }
+
+  function stir({ clientX: x, clientY: y }) {
+    target[0] = (x / innerWidth) * 2 - 1;
+    target[1] = 1 - (y / innerHeight) * 2;
+    wake.move(...place(x, y));
+  }
+
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "touch") stir(event);
   }, { passive: true });
+
+  // Touch events rather than pointer events: they keep coming while a page scrolls.
+  addEventListener("touchstart", (event) => {
+    const touch = event.changedTouches[0];
+    wake.leave();
+    stir(touch);
+    if (STIR && !still.matches) wake.tap(...place(touch.clientX, touch.clientY), performance.now() / 1000);
+  }, { passive: true });
+  addEventListener("touchmove", (event) => stir(event.touches[0]), { passive: true });
+  for (const type of ["touchend", "touchcancel"]) addEventListener(type, () => wake.leave(), { passive: true });
 
   still.addEventListener("change", run);
   addEventListener("resize", () => { if (still.matches) draw(0); });

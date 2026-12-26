@@ -60,7 +60,7 @@
 
   const wake = Fluid.createWake({ size: 0.75, spread: 0.45, strength: LIQUID * 0.045, limit: LIQUID * 0.26 });
   const cursor = [0, 0], eased = [0, 0];
-  let box, em, over = false, amount = 0, running = false, last = 0;
+  let box, em, over = false, amount = 0, running = false, last = 0, lifting;
 
   // Draws the letters exactly where the browser set them.
   function measure() {
@@ -139,7 +139,8 @@
     wake.leave();
   }
 
-  addEventListener("pointermove", (event) => {
+  function touch(event) {
+    clearTimeout(lifting);
     if (still.matches || shader.gl.isContextLost()) return;
     const area = name.getBoundingClientRect();
     const reach = REACH * parseFloat(getComputedStyle(name).fontSize);
@@ -161,11 +162,14 @@
       last = performance.now() / 1000;
       requestAnimationFrame(loop);
     }
-  }, { passive: true });
+  }
+
+  addEventListener("pointermove", touch, { passive: true });
+  addEventListener("pointerdown", touch, { passive: true });
 
   document.documentElement.addEventListener("pointerleave", leave);
   addEventListener("pointercancel", leave);
-  addEventListener("pointerup", (event) => { if (event.pointerType !== "mouse") leave(); });
+  addEventListener("pointerup", (event) => { if (event.pointerType !== "mouse") lifting = setTimeout(leave, 600); });
   addEventListener("resize", () => { if (running) measure(); });
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();

@@ -95,6 +95,21 @@ main {
   text-align: center;
 }
 
+/* The home and 404 pages hold still, so every swipe moves the light and not
+   the page. Pinch to zoom still works. */
+html:has(.home),
+html:has(.lost) {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pinch-zoom;
+}
+
+.home,
+.lost {
+  touch-action: pinch-zoom;
+}
+
 .wordmark {
   grid-row: 2;
   font: 500 clamp(1.5rem, 1.1rem + 2.6vw, 4rem)/1 "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;

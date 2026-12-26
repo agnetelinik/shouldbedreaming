@@ -31,9 +31,24 @@ const Fluid = (() => {
     const sizes = new Float32Array(COUNT).fill(size);
     let next = 0, last = null, at = null;
 
+    // Reuses the oldest swirl, unless it is still strong enough to be missed.
+    function push(x, y, vx, vy, now) {
+      if (now - swirls[next].born < LIFE * 0.75) return;
+      swirls[next] = { x, y, vx, vy, born: now };
+      next = (next + 1) % COUNT;
+    }
+
     return {
       move(x, y) { at = { x, y }; },
       leave() { at = last = null; },
+      // A drop: the surface parts in two directions from one point.
+      tap(x, y, now) {
+        const angle = Math.random() * Math.PI, out = limit * 0.9, gap = size * 0.45;
+        for (const side of [1, -1]) {
+          const dx = Math.cos(angle) * side, dy = Math.sin(angle) * side;
+          push(x + dx * gap, y + dy * gap, dx * out, dy * out, now);
+        }
+      },
       // Returns true while anything is still moving.
       update(now) {
         if (at && !last) last = { ...at, time: now };
@@ -44,8 +59,7 @@ const Fluid = (() => {
           const length = Math.hypot(vx, vy);
           if (length > limit * 0.02) {
             const soft = (limit * Math.tanh(length / limit)) / length;
-            swirls[next] = { x: at.x, y: at.y, vx: vx * soft, vy: vy * soft, born: now };
-            next = (next + 1) % COUNT;
+            push(at.x, at.y, vx * soft, vy * soft, now);
           }
           last = { ...at, time: now };
         }
