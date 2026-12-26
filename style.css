@@ -80,6 +80,23 @@ main {
   font: 500 clamp(1.5rem, 1.1rem + 2.6vw, 4rem)/1 "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.008em;
   white-space: nowrap;
+  position: relative;
+  cursor: default;
+}
+
+/* While the cursor is on the name, wordmark.js draws it here instead. */
+.wordmark canvas {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.wordmark.is-liquid {
+  color: transparent;
+}
+
+.wordmark.is-liquid canvas {
+  visibility: visible;
 }
 
 .line {
