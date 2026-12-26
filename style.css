@@ -57,6 +57,26 @@ body {
   pointer-events: none;
 }
 
+/* Shed by the cursor, see strawberry.js. */
+.strawberries {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  color: var(--white);
+  pointer-events: none;
+}
+
+.strawberries div {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.strawberries svg {
+  display: block;
+}
+
 .background.is-lit {
   opacity: 1;
 }
@@ -87,6 +107,10 @@ main {
 /* While the cursor is on the name, wordmark.js draws it here instead. */
 .wordmark canvas {
   position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   visibility: hidden;
 }
