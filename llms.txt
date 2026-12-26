@@ -1,0 +1,21 @@
+# SHOULDBEDREAMING
+
+> SHOULDBEDREAMING is an independent creative direction and design consultancy specialising in brand identity, creative direction and digital experiences.
+
+The name is written as one word in capitals, SHOULDBEDREAMING, and read as "Should Be Dreaming".
+
+## Services
+
+- Creative direction: Setting the idea, tone and visual language behind a brand, campaign or launch, and guiding how it is carried through.
+- Brand identity: Designing how a brand looks and presents itself: logo, typography, colour and the system that holds them together.
+- Digital experiences: Designing websites and other digital work in which the brand, the content and the interaction feel like one thing.
+
+## Pages
+
+- [Home](https://shouldbedreaming.com/): The studio's landing page
+- [Studio](https://shouldbedreaming.com/studio): What the studio does, its services and how to get in touch
+
+## Contact
+
+- Email: hello@shouldbedreaming.com
+- Website: https://shouldbedreaming.com

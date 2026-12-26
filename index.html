@@ -4,22 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <title>SHOULDBEDREAMING</title>
-  <meta name="description" content="SHOULDBEDREAMING is an independent creative studio specialising in brand identity, creative direction and digital experiences.">
-  <link rel="canonical" href="https://shouldbedreaming.com/">
+  <title>SHOULDBEDREAMING — Creative Direction &amp; Design Consultancy</title>
+  <meta name="description" content="SHOULDBEDREAMING is an independent creative direction and design consultancy specialising in brand identity, creative direction and digital experiences.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://shouldbedreaming.com">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SHOULDBEDREAMING">
-  <meta property="og:url" content="https://shouldbedreaming.com/">
-  <meta property="og:title" content="SHOULDBEDREAMING">
-  <meta property="og:description" content="Brand identity, creative direction and digital experiences.">
+  <meta property="og:url" content="https://shouldbedreaming.com">
+  <meta property="og:locale" content="en">
+  <meta property="og:title" content="SHOULDBEDREAMING — Creative Direction &amp; Design Consultancy">
+  <meta property="og:description" content="SHOULDBEDREAMING is an independent creative direction and design consultancy specialising in brand identity, creative direction and digital experiences.">
   <meta property="og:image" content="https://shouldbedreaming.com/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="SHOULDBEDREAMING, set in white over a dark red and orange gradient.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SHOULDBEDREAMING — Creative Direction &amp; Design Consultancy">
+  <meta name="twitter:description" content="SHOULDBEDREAMING is an independent creative direction and design consultancy specialising in brand identity, creative direction and digital experiences.">
+  <meta name="twitter:image" content="https://shouldbedreaming.com/og.jpg">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,11 +38,86 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "SHOULDBEDREAMING",
-    "url": "https://shouldbedreaming.com/",
-    "email": "hello@shouldbedreaming.com",
-    "description": "Independent creative studio specialising in brand identity, creative direction and digital experiences."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://shouldbedreaming.com/#organization",
+        "name": "SHOULDBEDREAMING",
+        "alternateName": "Should Be Dreaming",
+        "url": "https://shouldbedreaming.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://shouldbedreaming.com/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
+        },
+        "image": "https://shouldbedreaming.com/og.jpg",
+        "description": "SHOULDBEDREAMING is an independent creative direction and design consultancy specialising in brand identity, creative direction and digital experiences.",
+        "email": "hello@shouldbedreaming.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "New enquiries",
+          "email": "hello@shouldbedreaming.com"
+        },
+        "knowsAbout": [
+          "Creative direction",
+          "Brand identity",
+          "Digital experiences"
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Creative direction",
+              "description": "Setting the idea, tone and visual language behind a brand, campaign or launch, and guiding how it is carried through."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Brand identity",
+              "description": "Designing how a brand looks and presents itself: logo, typography, colour and the system that holds them together."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Digital experiences",
+              "description": "Designing websites and other digital work in which the brand, the content and the interaction feel like one thing."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://shouldbedreaming.com/#website",
+        "name": "SHOULDBEDREAMING",
+        "alternateName": "Should Be Dreaming",
+        "url": "https://shouldbedreaming.com",
+        "description": "SHOULDBEDREAMING is an independent creative direction and design consultancy specialising in brand identity, creative direction and digital experiences.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://shouldbedreaming.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://shouldbedreaming.com#webpage",
+        "url": "https://shouldbedreaming.com",
+        "name": "SHOULDBEDREAMING — Creative Direction & Design Consultancy",
+        "description": "SHOULDBEDREAMING is an independent creative direction and design consultancy specialising in brand identity, creative direction and digital experiences.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://shouldbedreaming.com/#website"
+        },
+        "about": {
+          "@id": "https://shouldbedreaming.com/#organization"
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -50,7 +130,7 @@
   </main>
 
   <footer>
-    <p>© 2027 SHOULDBEDREAMING</p>
+    <p><a href="/studio" aria-label="© 2027 SHOULDBEDREAMING, about the studio">© 2027 SHOULDBEDREAMING</a></p>
     <!-- email_off stops Cloudflare rewriting the address, so the link works without JavaScript. -->
     <!--email_off--><a href="mailto:hello@shouldbedreaming.com">hello@shouldbedreaming.com</a><!--/email_off-->
   </footer>

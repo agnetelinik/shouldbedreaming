@@ -136,6 +136,58 @@ a:focus-visible {
   }
 }
 
+/* Studio page */
+.studio main {
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  max-width: 64rem;
+  justify-items: normal;
+  padding: clamp(5rem, 16vh, 10rem) var(--margin) 5rem;
+  text-align: left;
+}
+
+.studio h1 {
+  max-width: 20em;
+  font: 500 clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem)/1.15 "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.studio section {
+  margin-top: clamp(3rem, 8vh, 5rem);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.studio h2,
+.studio h3 {
+  margin-bottom: 0.75rem;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.studio h2 {
+  margin-bottom: 1.5rem;
+  font-size: 0.8125rem;
+}
+
+.studio section a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+}
+
+.services h3 {
+  font: 500 1.125rem/1.3 "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .background {
     transition: none;
@@ -146,6 +198,7 @@ a:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   .wordmark span,
   .line,
+  .studio main,
   footer {
     animation: appear 1.6s var(--ease) both;
   }
