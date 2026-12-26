@@ -1,0 +1,142 @@
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/inter-display-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --black: #000;
+  --white: #f4f3f0;
+  --grey: #8c8b88;
+  --margin: clamp(1.25rem, 2.25vw, 2.5rem);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--black);
+  color: var(--white);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Equal space above and below puts the wordmark, not the group, on the
+   exact centre of the screen. The line and footer hang beneath it. */
+body {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  font: 400 0.8125rem/1.4 "Inter", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main,
+footer {
+  grid-column: 1;
+}
+
+main {
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  text-align: center;
+}
+
+.wordmark {
+  grid-row: 2;
+  font: 500 clamp(1.5rem, 1.1rem + 2.6vw, 4rem)/1 "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.008em;
+  white-space: nowrap;
+}
+
+.line {
+  grid-row: 3;
+  margin-top: clamp(0.75rem, 1.2vw, 1.25rem);
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 1rem);
+  color: var(--grey);
+}
+
+footer {
+  grid-row: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding:
+    0
+    max(var(--margin), env(safe-area-inset-right))
+    max(var(--margin), env(safe-area-inset-bottom))
+    max(var(--margin), env(safe-area-inset-left));
+  color: var(--grey);
+}
+
+a {
+  position: relative;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 500ms var(--ease);
+}
+
+/* A comfortable touch target with no visual footprint. */
+a::after {
+  content: "";
+  position: absolute;
+  inset: -0.8rem -0.5rem;
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--grey);
+  }
+}
+
+a:focus-visible {
+  outline: 1px solid var(--white);
+  outline-offset: 0.5rem;
+}
+
+@media (max-width: 30rem) {
+  footer {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  a::after {
+    inset: -0.8rem -0.5rem -0.25rem;
+  }
+}
+
+/* Load: the name first, word by word, then everything else. */
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark span,
+  .line,
+  footer {
+    animation: appear 1.6s var(--ease) both;
+  }
+
+  .wordmark span:nth-child(1) { animation-delay: 0.15s; }
+  .wordmark span:nth-child(2) { animation-delay: 0.4s; }
+  .wordmark span:nth-child(3) { animation-delay: 0.65s; }
+  .line { animation-delay: 1.3s; }
+  footer { animation-delay: 1.5s; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
