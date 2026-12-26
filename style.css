@@ -175,6 +175,26 @@ a:focus-visible {
   a::after {
     inset: -0.8rem -0.5rem -0.25rem;
   }
+
+  /* On phones the email sits beneath the name, measured from its centre. */
+  .home {
+    position: relative;
+  }
+
+  .home footer {
+    position: static;
+  }
+
+  .home footer > a {
+    position: absolute;
+    top: calc(50% + 3rem);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .home footer > a::after {
+    inset: -0.9rem -1rem;
+  }
 }
 
 /* Studio page */
