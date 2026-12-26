@@ -2,10 +2,12 @@
    Without WebGL the page simply stays black. */
 (() => {
   const SPEED = 1;        // 1 = default pace
-  const BRIGHTNESS = 0.74; // kept low enough for white text to stay legible
+  const BRIGHTNESS = 0.71; // even the brightest colour keeps white text at 4.5:1
   const GRAIN = 0.055;
   const START = 188;      // seconds into the motion at page load
-  const FRAME = 1000 / 30;
+  const FOLLOW = 1;       // how far the light turns with the cursor, 0 = not at all
+  const LAG = 0.5;        // seconds; higher settles more slowly
+  const FRAME = 1000 / 30; // resting frame rate; full rate while following the cursor
 
   const VERTEX = `
     attribute vec2 position;
@@ -18,6 +20,7 @@
     uniform float time;
     uniform float brightness;
     uniform float grain;
+    uniform vec2 pointer; // eased, -1 to 1 from the centre
 
     float hash(vec3 p) {
       p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -59,13 +62,18 @@
       vec2 uv = gl_FragCoord.xy / size;
       vec2 p = (gl_FragCoord.xy - 0.5 * size) / sqrt(size.x * size.y);
 
+      // The cursor turns the whole field and carries the folds onward.
+      float a = pointer.x * 0.75;
+      p = mat2(cos(a), -sin(a), sin(a), cos(a)) * p;
+      float shift = pointer.x * 0.30 + pointer.y * 0.45;
+
       // Two layers of slow displacement make the folds.
       vec2 q = p + 0.34 * vec2(
-        noise(vec3(p * 1.15 + 3.7, time * 0.050)),
-        noise(vec3(p * 1.15 + 9.2, time * 0.043)));
-      float fold = noise(vec3(q * vec2(1.7, 0.9) + 21.4, time * 0.036));
+        noise(vec3(p * 1.15 + 3.7, time * 0.050 + shift)),
+        noise(vec3(p * 1.15 + 9.2, time * 0.043 + shift)));
+      float fold = noise(vec3(q * vec2(1.7, 0.9) + 21.4, time * 0.036 + shift * 0.6));
 
-      float x = fract(0.36 + q.y * 0.52 - q.x * 0.10 + fold * 0.36 + time * 0.006);
+      float x = fract(0.36 + q.y * 0.52 - q.x * 0.10 + fold * 0.36 + time * 0.006 - pointer.y * 0.07);
       float heat = smoothstep(-0.45, 0.45, noise(vec3(p * 0.9 + 40.0, time * 0.03)) - p.x * 0.5);
 
       vec3 c = light(x, heat) * brightness;
@@ -80,6 +88,7 @@
 
   const canvas = document.querySelector(".background");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const target = [0, 0], eased = [0, 0], pointer = [0, 0];
   let gl, uniforms, frame = 0, last = -Infinity;
 
   function setup() {
@@ -105,7 +114,7 @@
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
     uniforms = {};
-    for (const name of ["size", "time", "brightness", "grain"]) {
+    for (const name of ["size", "time", "brightness", "grain", "pointer"]) {
       uniforms[name] = gl.getUniformLocation(program, name);
     }
     gl.uniform1f(uniforms.brightness, BRIGHTNESS);
@@ -124,11 +133,23 @@
     }
     gl.uniform2f(uniforms.size, width, height);
     gl.uniform1f(uniforms.time, START + (now / 1000) * SPEED);
+    gl.uniform2f(uniforms.pointer, pointer[0] * FOLLOW, pointer[1] * FOLLOW);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
+  // Eased twice, so the light gathers speed as gently as it settles.
+  function follow(seconds) {
+    const k = 1 - Math.exp(-seconds / LAG);
+    for (const i of [0, 1]) {
+      eased[i] += (target[i] - eased[i]) * k;
+      pointer[i] += (eased[i] - pointer[i]) * k;
+    }
+  }
+
   function loop(now) {
-    if (now - last >= FRAME - 2) {
+    const following = Math.hypot(target[0] - pointer[0], target[1] - pointer[1]) > 0.002;
+    if (following || now - last >= FRAME - 2) {
+      follow(Math.min((now - last) / 1000, 0.1));
       last = now;
       draw(now);
     }
@@ -137,13 +158,20 @@
 
   function run() {
     cancelAnimationFrame(frame);
-    if (still.matches) draw(0);
-    else frame = requestAnimationFrame(loop);
+    if (still.matches) {
+      pointer.fill(0);
+      draw(0);
+    } else frame = requestAnimationFrame(loop);
   }
 
   if (!setup()) return;
   run();
   canvas.classList.add("is-lit");
+
+  addEventListener("pointermove", (event) => {
+    target[0] = (event.clientX / innerWidth) * 2 - 1;
+    target[1] = 1 - (event.clientY / innerHeight) * 2;
+  }, { passive: true });
 
   still.addEventListener("change", run);
   addEventListener("resize", () => { if (still.matches) draw(0); });
