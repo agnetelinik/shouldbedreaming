@@ -1,0 +1,6 @@
+# Not part of the public site
+.git
+.wrangler
+node_modules
+wrangler.jsonc
+.assetsignore
