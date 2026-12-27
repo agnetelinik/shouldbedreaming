@@ -282,7 +282,7 @@ html:has(.lost) {
 .news-status {
   position: absolute;
   top: calc(100% + 0.7rem);
-  left: 1.25rem;
+  left: 0;
   width: var(--open);
   font-size: 0.75rem;
 }
@@ -290,7 +290,7 @@ html:has(.lost) {
 .news-note {
   position: absolute;
   top: calc(100% + 0.7rem);
-  left: 1.25rem;
+  left: 0;
   width: var(--open);
   font-size: 0.75rem;
   opacity: 0.7;
