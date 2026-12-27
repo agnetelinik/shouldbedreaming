@@ -177,7 +177,7 @@ html:has(.lost) {
 .news {
   --open: min(18rem, 100vw - 2 * var(--margin));
   position: relative;
-  width: 9.75rem;
+  width: 11rem;
   height: 2.125rem;
   margin-top: 1.75rem;
   transition: width 900ms var(--ease);
@@ -217,7 +217,7 @@ html:has(.lost) {
   display: block;
   width: 100%;
   height: 100%;
-  padding: 0 1rem 0 1.45rem;
+  padding: 0 2.5rem 0 1.25rem;
   border: 0;
   border-radius: 2rem;
   outline: 0; /* the outline around the whole field brightens instead */
@@ -226,11 +226,6 @@ html:has(.lost) {
   font: inherit;
   letter-spacing: inherit;
   caret-color: currentColor;
-}
-
-.news:focus-within input:not(.unseen),
-.news input:not(.unseen, :placeholder-shown) {
-  padding-right: 3rem;
 }
 
 .news input::placeholder {
@@ -258,16 +253,12 @@ html:has(.lost) {
   background: none;
   color: inherit;
   cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 500ms var(--ease);
+  pointer-events: none; /* at rest, a click on the arrow opens the field */
 }
 
 .news:focus-within button,
 .news input:not(.unseen, :placeholder-shown) ~ button {
-  opacity: 1;
   pointer-events: auto;
-  transition-delay: 250ms;
 }
 
 .more svg {
@@ -291,7 +282,7 @@ html:has(.lost) {
 .news-status {
   position: absolute;
   top: calc(100% + 0.7rem);
-  left: 1.45rem;
+  left: 1.25rem;
   width: var(--open);
   font-size: 0.75rem;
 }
@@ -594,7 +585,6 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .news,
   .news::before,
-  .news button,
   .home > :is(main, footer) {
     transition: none;
   }
