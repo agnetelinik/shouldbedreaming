@@ -287,25 +287,6 @@ html:has(.lost) {
   font-size: 0.75rem;
 }
 
-.news-note {
-  position: absolute;
-  top: calc(100% + 0.7rem);
-  left: 0;
-  width: var(--open);
-  font-size: 0.75rem;
-  opacity: 0.7;
-}
-
-.news-note a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-}
-
-.news-status:not(:empty) + .news-note {
-  visibility: hidden;
-}
-
 @media (hover: hover) {
   .more:hover {
     opacity: 1;
@@ -413,6 +394,27 @@ html:has(.lost) {
   line-height: 1.45;
 }
 
+.about-privacy {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+/* In the bottom left corner, level with the end of the columns */
+@media (min-width: 62.01rem) {
+  .about-details {
+    grid-template-rows: 1fr auto;
+    row-gap: 0;
+  }
+
+  .about section {
+    grid-row: 1 / 3;
+  }
+
+  .about-privacy {
+    grid-area: 2 / 1;
+  }
+}
+
 .about h3 {
   margin-bottom: 1.25rem;
   font: 400 0.6875rem/1.4 "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -426,7 +428,7 @@ html:has(.lost) {
 }
 
 .about li,
-.about section p:not(.news-status, .news-note) {
+.about section p:not(.news-status) {
   font-size: 0.9375rem;
   line-height: 1.8;
 }
@@ -443,12 +445,13 @@ html:has(.lost) {
   }
 }
 
-@media (max-width: 56rem) {
+@media (max-width: 62rem) {
   .about-details {
     grid-template-columns: 1fr 1fr;
   }
 
-  .about-intro {
+  .about-intro,
+  .about-privacy {
     grid-column: 1 / -1;
   }
 }
@@ -457,10 +460,6 @@ html:has(.lost) {
   .about-details {
     grid-template-columns: 1fr;
     gap: 3rem;
-  }
-
-  .about section:last-child {
-    padding-bottom: 3rem;
   }
 }
 
@@ -671,7 +670,7 @@ a:focus-visible {
     animation: vanish 450ms var(--ease) forwards;
   }
 
-  .about[open] :is(h2 span, .about-intro, section) {
+  .about[open] :is(h2 span, .about-intro, section, .about-privacy) {
     animation: arrive 1.2s var(--ease) backwards;
   }
 
@@ -680,6 +679,7 @@ a:focus-visible {
   .about[open] .about-intro { animation-delay: 0.75s; }
   .about[open] section:nth-of-type(1) { animation-delay: 0.87s; }
   .about[open] section:nth-of-type(2) { animation-delay: 0.99s; }
+  .about[open] .about-privacy { animation-delay: 1.11s; }
 }
 
 @keyframes vanish {
