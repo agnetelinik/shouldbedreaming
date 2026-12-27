@@ -1,4 +1,5 @@
-/* Moving the mouse sheds small strawberries, which drift, turn and fade. */
+/* Moving the mouse sheds small strawberries, which drift, turn and fade.
+   Subscribing to news sends up a burst of them. */
 (() => {
   const SIZE = 26;      // px
   const INTERVAL = 80;  // ms between strawberries, at most
@@ -23,6 +24,7 @@
   let last = null;
 
   function shed(x, y) {
+    if (layer.parentNode !== document.body) document.body.append(layer);
     const berry = document.createElement("div");
     berry.innerHTML = ICON;
     layer.append(berry);
@@ -37,6 +39,36 @@
     berry.animate([pose(0, 0.5, 0), pose(0.08, 1, 1), pose(1, 0.1, 0)], { duration: between(850, 1700) })
       .onfinish = () => berry.remove();
   }
+
+  // One strawberry thrown from a point: up and out, then falling as it fades.
+  function toss(x, y, delay) {
+    const berry = document.createElement("div");
+    berry.innerHTML = ICON;
+    layer.append(berry);
+
+    const angle = between(-0.85, 0.85), speed = between(260, 520);
+    const vx = Math.sin(angle) * speed, vy = -Math.cos(angle) * speed;
+    const seconds = between(1.5, 2.3), turn = between(-220, 220), scale = between(0.45, 1);
+    const frames = Array.from({ length: 25 }, (_, i) => {
+      const part = i / 24, t = part * seconds;
+      const slowed = (1 - Math.exp(-1.6 * t)) / 1.6; // air resistance
+      return {
+        transform: `translate(${x - SIZE / 2 + vx * slowed}px, ${y - SIZE / 2 + vy * slowed + 130 * t * t}px) rotate(${turn * slowed}deg) scale(${scale * Math.min(1, 0.3 + part * 7)})`,
+        opacity: part < 0.55 ? 1 : (1 - part) / 0.45,
+      };
+    });
+    berry.animate(frames, { duration: seconds * 1000, delay, fill: "backwards" }).onfinish = () => berry.remove();
+  }
+
+  document.addEventListener("subscribed", ({ detail: form }) => {
+    if (still.matches) return;
+    (form.closest("dialog") || document.body).append(layer); // above the overlay
+    // A moment for the phone's keyboard to close.
+    setTimeout(() => {
+      const box = form.getBoundingClientRect();
+      for (let i = 0; i < 22; i++) toss(box.left + box.width / 2 + between(-50, 50), box.top + box.height / 2, between(0, 260));
+    }, 250);
+  });
 
   addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch" || still.matches || document.querySelector("dialog[open]")) return;

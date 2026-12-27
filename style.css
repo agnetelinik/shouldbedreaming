@@ -506,13 +506,15 @@ a:focus-visible {
 }
 
 @media (max-width: 30rem) {
+  /* Both on one line, down to the smallest phones. */
   footer {
-    flex-direction: column-reverse;
-    gap: 0.5rem;
+    gap: 0.75rem;
+    font-size: min(0.6875rem, 2.8vw);
+    white-space: nowrap;
   }
 
-  a::after {
-    inset: -0.8rem -0.5rem -0.25rem;
+  footer a::after {
+    inset: -1rem -0.35rem;
   }
 
   .news {
@@ -526,26 +528,6 @@ a:focus-visible {
   /* 16px keeps phones from zooming in when the field is tapped. */
   .news input[type="email"] {
     font-size: 1rem;
-  }
-
-  /* On phones the email sits beneath the name and sign-up, measured from the centre. */
-  .home {
-    position: relative;
-  }
-
-  .home footer {
-    position: static;
-  }
-
-  .home footer > a {
-    position: absolute;
-    top: calc(50% + 11.5rem + clamp(1.5rem, 4vh, 2.5rem));
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .home footer > a::after {
-    inset: -0.9rem -1rem;
   }
 }
 

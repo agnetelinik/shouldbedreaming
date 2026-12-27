@@ -25,6 +25,7 @@
 
     sending = true;
     say("", "sending");
+    form.elements.subject.value = `New subscriber: ${field.value.trim()}`;
     try {
       const response = await fetch(form.action, {
         method: "POST",
@@ -37,6 +38,7 @@
       say("Thank you. We’ll be in touch.", "done");
       form.reset();
       field.blur();
+      document.dispatchEvent(new CustomEvent("subscribed", { detail: form }));
     } catch {
       say("Something went wrong. Please try again.", "error");
     }
