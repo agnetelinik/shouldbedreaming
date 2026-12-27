@@ -582,6 +582,10 @@ a:focus-visible {
   text-underline-offset: 0.25em;
 }
 
+.studio .measure {
+  max-width: 40rem;
+}
+
 .services {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));

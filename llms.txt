@@ -1,22 +1,31 @@
 # SHOULDBEDREAMING
 
-> SHOULDBEDREAMING is an independent creative direction and design consultancy specialising in brand identity, creative direction and digital experiences.
+> SHOULDBEDREAMING is an independent creative house shaping what comes next. It works across strategy, brand, product and experience, and is based in the United Kingdom.
 
 The name is written as one word in capitals, SHOULDBEDREAMING, and read as "Should Be Dreaming".
 
+Its approach, in its own words: "The world doesn't need more of the same. It needs a different way of imagining what comes next."
+
 ## Services
 
+- Brand strategy: Defining what a brand stands for, who it is for and where it goes next, so that every later decision has something to answer to.
 - Creative direction: Setting the idea, tone and visual language behind a brand, campaign or launch, and guiding how it is carried through.
 - Brand identity: Designing how a brand looks and presents itself: logo, typography, colour and the system that holds them together.
-- Digital experiences: Designing websites and other digital work in which the brand, the content and the interaction feel like one thing.
+- Product and experience design: Shaping how a product works, looks and feels to use, from the first idea to the smallest interaction.
+- UX and digital experiences: Designing websites and other digital work in which the brand, the content and the interaction feel like one thing.
+- Experience innovation and emerging technology: Exploring what new technology makes possible, and turning it into experiences people want to use.
+
+## Specialist expertise
+
+- Mobility and automotive HMI: Designing the human–machine interface: the screens, controls and signals through which people and vehicles understand each other.
+- Connected product experiences: Designing products whose hardware, software and services behave as a single experience.
 
 ## Pages
 
-- [Home](https://shouldbedreaming.com/): The studio's landing page
-- [Studio](https://shouldbedreaming.com/studio): What the studio does, its services and how to get in touch
+- [Home](https://shouldbedreaming.com/): Who the studio is, its focus, and how to subscribe for news
+- [Studio](https://shouldbedreaming.com/studio): Approach, services, specialist expertise and contact
 - [Privacy](https://shouldbedreaming.com/privacy): How personal information is handled
 
 ## Contact
 
-- Email: hello@shouldbedreaming.com
-- Website: https://shouldbedreaming.com
+- Enquiries and collaborations: hello@shouldbedreaming.com
