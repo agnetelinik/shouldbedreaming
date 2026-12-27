@@ -1,5 +1,4 @@
-/* Sends the news sign-up without leaving the page. Without JavaScript the form
-   still submits normally. */
+/* Sends the news sign-up through Web3Forms without leaving the page. */
 (() => {
   const form = document.querySelector(".news");
   const field = form.elements.email;
@@ -33,12 +32,11 @@
         headers: { accept: "application/json" },
         signal: AbortSignal.timeout(12000),
       });
-      const { message } = await response.json();
-      say(message, response.ok ? "done" : "error");
-      if (response.ok) {
-        form.reset();
-        field.blur();
-      }
+      const { success } = await response.json();
+      if (!response.ok || !success) throw new Error("Not accepted");
+      say("Thank you. We’ll be in touch.", "done");
+      form.reset();
+      field.blur();
     } catch {
       say("Something went wrong. Please try again.", "error");
     }

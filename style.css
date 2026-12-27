@@ -202,7 +202,7 @@ html:has(.lost) {
 }
 
 .news:focus-within,
-.news:has(input:not(.unseen, :placeholder-shown)),
+.news:has(input[type="email"]:not(:placeholder-shown)),
 .news[data-state="sending"] {
   width: var(--open);
 }
@@ -213,7 +213,7 @@ html:has(.lost) {
   opacity: 1;
 }
 
-.news input:not(.unseen) {
+.news input[type="email"] {
   display: block;
   width: 100%;
   height: 100%;
@@ -257,7 +257,7 @@ html:has(.lost) {
 }
 
 .news:focus-within button,
-.news input:not(.unseen, :placeholder-shown) ~ button {
+.news input[type="email"]:not(:placeholder-shown) ~ button {
   pointer-events: auto;
 }
 
@@ -505,7 +505,7 @@ a:focus-visible {
   }
 
   /* 16px keeps phones from zooming in when the field is tapped. */
-  .news input:not(.unseen) {
+  .news input[type="email"] {
     font-size: 1rem;
   }
 
