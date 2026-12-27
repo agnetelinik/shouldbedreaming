@@ -11,12 +11,13 @@ User-agent: Claude-SearchBot
 User-agent: Claude-User
 Allow: /
 
-# AI model training: not permitted. None of these affects the group above.
-# Google-Extended also covers answers in the Gemini app, but not Google Search,
-# AI Overviews or AI Mode.
+# Answers in the Gemini app. Google uses the same setting for training Gemini.
+User-agent: Google-Extended
+Allow: /
+
+# Other AI model training: not permitted. None of these affects the groups above.
 User-agent: GPTBot
 User-agent: ClaudeBot
-User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
 User-agent: CCBot
