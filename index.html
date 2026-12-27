@@ -37,6 +37,7 @@
   <script src="/background.js" defer></script>
   <script src="/wordmark.js" defer></script>
   <script src="/strawberry.js" defer></script>
+  <script src="/news.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -130,6 +131,20 @@
   <main>
     <!-- Three spans, no spaces: the name arrives as three words and settles as one. -->
     <h1 class="wordmark" aria-label="Should Be Dreaming"><span>SHOULD</span><span>BE</span><span>DREAMING</span></h1>
+
+    <div class="next">
+      <p class="line">We imagine what comes next.</p>
+
+      <form class="news" action="/subscribe" method="post">
+        <label class="unseen" for="news-email">Email address for news</label>
+        <input id="news-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Email for news" aria-describedby="news-status">
+        <button type="submit" aria-label="Sign up for news">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5"/></svg>
+        </button>
+        <input class="unseen" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="news-status" id="news-status" role="status"></p>
+      </form>
+    </div>
   </main>
 
   <footer>
