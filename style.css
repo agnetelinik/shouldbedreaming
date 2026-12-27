@@ -366,9 +366,22 @@ html:has(.lost) {
   outline-offset: -0.25rem;
 }
 
+.about-statement {
+  margin-top: clamp(4.5rem, 14vh, 9rem);
+}
+
+.about-statement p {
+  margin-top: clamp(1.5rem, 3.5vh, 2.25rem);
+  font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.about-statement p span {
+  display: inline-block;
+}
+
 .about h2 {
   max-width: 17em;
-  margin-top: clamp(4.5rem, 14vh, 9rem);
   font: 500 clamp(1.75rem, 1.05rem + 2.6vw, 4rem)/1.08 "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.02em;
 }
@@ -680,12 +693,13 @@ a:focus-visible {
     animation: vanish 450ms var(--ease) forwards;
   }
 
-  .about[open] :is(h2 span, .about-intro, section, .about-privacy) {
+  .about[open] :is(h2 span, .about-statement p, .about-intro, section, .about-privacy) {
     animation: arrive 1.2s var(--ease) backwards;
   }
 
   .about[open] h2 span:nth-child(1) { animation-delay: 0.2s; }
   .about[open] h2 span:nth-child(2) { animation-delay: 0.45s; }
+  .about[open] .about-statement p { animation-delay: 0.65s; }
   .about[open] .about-intro { animation-delay: 0.75s; }
   .about[open] section:nth-of-type(1) { animation-delay: 0.87s; }
   .about[open] section:nth-of-type(2) { animation-delay: 0.99s; }
