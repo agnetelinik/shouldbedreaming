@@ -5,6 +5,12 @@
   const PAD = 0.7;    // room around the letters, in em
   const REACH = 0.3;  // how close the cursor has to be, in em
 
+  // A finger is wider than a cursor, hides what it touches and lifts quickly, so
+  // on touch the name reacts from further away, more strongly and for longer.
+  const TOUCH_REACH = 1.2;
+  const TOUCH_BOOST = 1.6;
+  const TOUCH_LINGER = 1100; // milliseconds
+
   const FRAGMENT = `
     precision highp float;
     uniform vec2 size;    // canvas, in em
@@ -60,7 +66,7 @@
 
   const wake = Fluid.createWake({ size: 0.75, spread: 0.45, strength: LIQUID * 0.045, limit: LIQUID * 0.26 });
   const cursor = [0, 0], eased = [0, 0];
-  let box, em, over = false, amount = 0, running = false, last = 0, lifting;
+  let box, em, boost = 1, over = false, amount = 0, running = false, last = 0, lifting;
 
   // Draws the letters exactly where the browser set them.
   function measure() {
@@ -125,7 +131,7 @@
 
     const { gl, uniforms } = shader;
     gl.uniform1f(uniforms.time, now % 1000);
-    gl.uniform1f(uniforms.amount, amount * LIQUID);
+    gl.uniform1f(uniforms.amount, amount * LIQUID * boost);
     gl.uniform2fv(uniforms.cursor, eased);
     gl.uniform4fv(uniforms.wake, wake.data);
     gl.uniform1fv(uniforms.wakeSize, wake.sizes);
@@ -135,22 +141,25 @@
   }
 
   function leave() {
+    clearTimeout(lifting);
+    lifting = 0;
     over = false;
     wake.leave();
   }
 
-  function touch(event) {
-    clearTimeout(lifting);
-    if (still.matches || shader.gl.isContextLost()) return;
+  // Stirs the name at a point. Returns false when the point is too far away.
+  function stir({ clientX, clientY }, distance) {
     const area = name.getBoundingClientRect();
-    const reach = REACH * parseFloat(getComputedStyle(name).fontSize);
-    const inside = event.clientX > area.left - reach && event.clientX < area.right + reach
-      && event.clientY > area.top - reach && event.clientY < area.bottom + reach;
-    if (!inside) return over && leave();
+    const reach = distance * parseFloat(getComputedStyle(name).fontSize);
+    const inside = clientX > area.left - reach && clientX < area.right + reach
+      && clientY > area.top - reach && clientY < area.bottom + reach;
+    if (!inside || still.matches || shader.gl.isContextLost()) return false;
 
+    clearTimeout(lifting);
+    lifting = 0;
     if (!running) measure();
-    const x = (event.clientX - area.left) / em + PAD;
-    const y = (area.bottom - event.clientY) / em + PAD;
+    const x = (clientX - area.left) / em + PAD;
+    const y = (area.bottom - clientY) / em + PAD;
     cursor[0] = x;
     cursor[1] = y;
     wake.move(x, y);
@@ -162,14 +171,37 @@
       last = performance.now() / 1000;
       requestAnimationFrame(loop);
     }
+    return true;
   }
 
-  addEventListener("pointermove", touch, { passive: true });
-  addEventListener("pointerdown", touch, { passive: true });
+  function hover(event) {
+    if (event.pointerType === "touch") return;
+    boost = 1;
+    if (!stir(event, REACH) && over) leave();
+  }
 
-  document.documentElement.addEventListener("pointerleave", leave);
-  addEventListener("pointercancel", leave);
-  addEventListener("pointerup", (event) => { if (event.pointerType !== "mouse") lifting = setTimeout(leave, 600); });
+  function linger() {
+    clearTimeout(lifting);
+    if (over) lifting = setTimeout(leave, TOUCH_LINGER);
+  }
+
+  addEventListener("pointermove", hover, { passive: true });
+  addEventListener("pointerdown", hover, { passive: true });
+  document.documentElement.addEventListener("pointerleave", (event) => { if (event.pointerType !== "touch") leave(); });
+
+  // Touch events, as in background.js: a swipe never cuts them short.
+  addEventListener("touchstart", (event) => {
+    if (document.querySelector("dialog[open]")) return;
+    boost = TOUCH_BOOST;
+    wake.leave();
+    if (stir(event.changedTouches[0], TOUCH_REACH)) wake.tap(...cursor, performance.now() / 1000);
+  }, { passive: true });
+  addEventListener("touchmove", (event) => {
+    if (document.querySelector("dialog[open]")) return;
+    if (!stir(event.touches[0], TOUCH_REACH) && !lifting) linger();
+  }, { passive: true });
+  for (const type of ["touchend", "touchcancel"]) addEventListener(type, linger, { passive: true });
+
   addEventListener("resize", () => { if (running) measure(); });
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
