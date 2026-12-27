@@ -14,7 +14,7 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/inter-light.woff2") format("woff2");
+  src: url("/fonts/inter-light-2.woff2") format("woff2");
   font-weight: 300;
   font-display: swap;
 }
@@ -434,6 +434,12 @@ html:has(.lost) {
 @media (hover: hover) {
   .about-close:hover {
     opacity: 0.6;
+  }
+}
+
+@media (max-width: 75rem) {
+  .about-details {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
