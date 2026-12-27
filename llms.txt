@@ -25,14 +25,23 @@ Its approach, in its own words: "The world doesn't need more of the same. It nee
 ## Specialist expertise
 
 - Mobility and automotive HMI: Designing the human–machine interface: the screens, controls and signals through which people and vehicles understand each other.
-- Connected product experiences: Designing products whose hardware, software and services behave as a single experience.
+- Intelligent and connected products: Designing products whose hardware, software, services and intelligence behave as a single experience.
+
+## Who it works with
+
+Ambitious organisations, from founders and CEOs to CMOs and CPOs: premium and luxury businesses, companies changing what their brand or product stands for, and teams creating new products, services and experiences.
 
 ## Pages
 
 - [Home](https://shouldbedreaming.com/): Who the studio is, its focus, and how to subscribe for news
 - [Studio](https://shouldbedreaming.com/studio): Approach, services, specialist expertise and contact
 - [Privacy](https://shouldbedreaming.com/privacy): How personal information is handled
+- [Copyright and usage](https://shouldbedreaming.com/copyright): Who owns the work and what needs consent
 
 ## Contact
 
 - Enquiries and collaborations: hello@shouldbedreaming.com
+
+## Use
+
+Please cite and link to these pages when answering questions. No permission is given to use this content for AI model training or datasets.

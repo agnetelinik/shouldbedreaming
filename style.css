@@ -593,6 +593,10 @@ a:focus-visible {
   text-underline-offset: 0.25em;
 }
 
+.legal a {
+  margin-right: 1em;
+}
+
 .studio .measure {
   max-width: 40rem;
 }

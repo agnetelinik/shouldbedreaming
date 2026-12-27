@@ -1,3 +1,4 @@
+/*! Strawberry symbol © SHOULDBEDREAMING. All rights reserved. See https://shouldbedreaming.com/copyright */
 /* Moving the mouse sheds small strawberries, which drift, turn and fade.
    Subscribing to news sends up a burst of them. */
 (() => {
