@@ -14,6 +14,7 @@ The name is written as one word in capitals, SHOULDBEDREAMING, and read as "Shou
 
 - [Home](https://shouldbedreaming.com/): The studio's landing page
 - [Studio](https://shouldbedreaming.com/studio): What the studio does, its services and how to get in touch
+- [Privacy](https://shouldbedreaming.com/privacy): How personal information is handled
 
 ## Contact
 
