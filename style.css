@@ -361,9 +361,19 @@ html:has(.lost) {
   transition: opacity 500ms var(--ease);
 }
 
-.about-close:focus-visible {
+/* A fine square frame, filled a little when reached by keyboard */
+.about-close,
+.page-close,
+.page-close:focus-visible {
   outline: 1px solid var(--white);
   outline-offset: -0.25rem;
+}
+
+.about-close:focus-visible,
+.page-close:focus-visible {
+  background: rgb(255 255 255 / 0.14);
+  background-clip: padding-box;
+  clip-path: inset(0.1875rem);
 }
 
 .about-statement {
