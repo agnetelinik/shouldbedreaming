@@ -12,6 +12,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
 :root {
   --black: #000;
   --white: #f4f3f0;
@@ -147,40 +154,76 @@ html:has(.lost) {
 /* Beneath the name on the home page */
 .next {
   grid-row: 3;
+  font-weight: 300;
+  letter-spacing: 0.01em;
 }
 
+.next .line {
+  margin-top: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+/* A small outline at rest, opening out once someone starts to write. */
 .news {
+  --open: min(18rem, 100vw - 2 * var(--margin));
   position: relative;
-  display: flex;
-  width: min(19rem, 100vw - 2 * var(--margin));
-  height: 2.75rem;
-  margin: clamp(1.75rem, 4.5vh, 2.75rem) auto 0;
-  border: 1px solid rgb(244 243 240 / 0.55);
-  border-radius: 2rem;
-  transition: border-color 500ms var(--ease);
+  width: 8.25rem;
+  height: 2.125rem;
+  margin: clamp(1.5rem, 4vh, 2.5rem) auto 0;
+  transition: width 900ms var(--ease);
 }
 
-.news:hover,
-.news:focus-within {
-  border-color: var(--white);
+/* Drawn at double size and halved, for a line finer than one pixel. */
+.news::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  border: 1px solid var(--white);
+  border-radius: 4rem;
+  opacity: 0.75;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+  transition: opacity 500ms var(--ease);
+  pointer-events: none;
+}
+
+.news:focus-within,
+.news:has(input:not(.unseen, :placeholder-shown)),
+.news[data-state="sending"] {
+  width: var(--open);
+}
+
+.news:hover::before,
+.news:focus-within::before {
+  opacity: 1;
 }
 
 .news input:not(.unseen) {
-  flex: 1;
-  min-width: 0;
-  padding: 0 0 0 1.25rem;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 1rem 0 1.45rem;
   border: 0;
-  border-radius: 2rem 0 0 2rem;
+  border-radius: 2rem;
   outline: 0; /* the outline around the whole field brightens instead */
   background: none;
   color: inherit;
   font: inherit;
+  letter-spacing: inherit;
   caret-color: currentColor;
+}
+
+.news:focus-within input:not(.unseen),
+.news input:not(.unseen, :placeholder-shown) {
+  padding-right: 3rem;
 }
 
 .news input::placeholder {
   color: inherit;
-  opacity: 0.85;
+  font-size: 0.75rem;
+  opacity: 1;
 }
 
 .news input:-webkit-autofill {
@@ -189,15 +232,29 @@ html:has(.lost) {
 }
 
 .news button {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: grid;
   place-items: center;
-  width: 3rem;
+  width: 2.75rem;
+  height: 100%;
   padding: 0;
   border: 0;
   border-radius: 0 2rem 2rem 0;
   background: none;
   color: inherit;
   cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease);
+}
+
+.news:focus-within button,
+.news input:not(.unseen, :placeholder-shown) ~ button {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 250ms;
 }
 
 .news svg {
@@ -215,9 +272,11 @@ html:has(.lost) {
 
 .news-status {
   position: absolute;
-  top: calc(100% + 0.6rem);
-  left: 0;
-  width: 100%;
+  top: calc(100% + 0.7rem);
+  left: 50%;
+  width: var(--open);
+  transform: translateX(-50%);
+  font-size: 0.75rem;
 }
 
 @media (hover: hover) {
@@ -283,6 +342,10 @@ a:focus-visible {
     inset: -0.8rem -0.5rem -0.25rem;
   }
 
+  .news {
+    height: 2.375rem;
+  }
+
   /* 16px keeps phones from zooming in when the field is tapped. */
   .news input:not(.unseen) {
     font-size: 1rem;
@@ -299,7 +362,7 @@ a:focus-visible {
 
   .home footer > a {
     position: absolute;
-    top: calc(50% + 3rem + 8.5rem + clamp(1.75rem, 4.5vh, 2.75rem));
+    top: calc(50% + 11.5rem + clamp(1.5rem, 4vh, 2.5rem));
     left: 50%;
     transform: translateX(-50%);
   }
@@ -362,6 +425,12 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .news,
+  .news::before,
+  .news button {
+    transition: none;
+  }
+
   .background {
     transition: none;
   }
