@@ -427,6 +427,12 @@ html:has(.lost) {
   list-style: none;
 }
 
+.about li strong {
+  font-family: "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
 .about li,
 .about section p:not(.news-status) {
   font-size: 0.9375rem;
