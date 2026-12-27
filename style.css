@@ -24,6 +24,14 @@
   --white: #f4f3f0;
   --margin: clamp(1.25rem, 2.25vw, 2.5rem);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --hairline: 0.5px solid rgb(244 243 240 / 0.85);
+}
+
+/* A screen that cannot draw half a pixel gets a fainter whole one. */
+@media (max-resolution: 1.49dppx) {
+  :root {
+    --hairline: 1px solid rgb(244 243 240 / 0.42);
+  }
 }
 
 *,
@@ -188,15 +196,9 @@ html:has(.lost) {
 .news::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  height: 200%;
-  border: 1px solid var(--white);
-  border-radius: 4rem;
-  opacity: 0.75;
-  transform: scale(0.5);
-  transform-origin: 0 0;
+  inset: 0;
+  border: var(--hairline);
+  opacity: 0.85;
   transition: opacity 500ms var(--ease);
   pointer-events: none;
 }
@@ -219,7 +221,7 @@ html:has(.lost) {
   height: 100%;
   padding: 0 2.5rem 0 1.25rem;
   border: 0;
-  border-radius: 2rem;
+  border-radius: 0;
   outline: 0; /* the outline around the whole field brightens instead */
   background: none;
   color: inherit;
@@ -249,7 +251,6 @@ html:has(.lost) {
   height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 0 2rem 2rem 0;
   background: none;
   color: inherit;
   cursor: pointer;
@@ -271,7 +272,7 @@ html:has(.lost) {
 }
 
 .news button:focus-visible {
-  outline: 1px solid var(--white);
+  outline: var(--hairline);
   outline-offset: -0.35rem;
 }
 
@@ -361,19 +362,20 @@ html:has(.lost) {
   transition: opacity 500ms var(--ease);
 }
 
-/* A fine square frame, filled a little when reached by keyboard */
-.about-close,
-.page-close,
+/* A fine square frame, on hover or when reached by keyboard */
+.about-close:focus-visible,
 .page-close:focus-visible {
-  outline: 1px solid var(--white);
+  outline: var(--hairline);
   outline-offset: -0.25rem;
 }
 
-.about-close:focus-visible,
-.page-close:focus-visible {
-  background: rgb(255 255 255 / 0.14);
-  background-clip: padding-box;
-  clip-path: inset(0.1875rem);
+@media (hover: hover) {
+  .about-close:hover,
+  .page-close:hover {
+    outline: var(--hairline);
+    outline-offset: -0.25rem;
+    opacity: 1;
+  }
 }
 
 .about-statement {
@@ -462,12 +464,6 @@ html:has(.lost) {
   line-height: 1.8;
 }
 
-@media (hover: hover) {
-  .about-close:hover {
-    opacity: 0.6;
-  }
-}
-
 @media (max-width: 75rem) {
   .about-details {
     grid-template-columns: repeat(3, 1fr);
@@ -535,7 +531,7 @@ a::after {
 }
 
 a:focus-visible {
-  outline: 1px solid var(--white);
+  outline: var(--hairline);
   outline-offset: 0.5rem;
 }
 
