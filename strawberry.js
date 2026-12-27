@@ -39,7 +39,7 @@
   }
 
   addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || still.matches) return;
+    if (event.pointerType === "touch" || still.matches || document.querySelector("dialog[open]")) return;
     const { clientX: x, clientY: y, timeStamp: time } = event;
     if (last && (time - last.time < INTERVAL || Math.hypot(x - last.x, y - last.y) < SPACING)) return;
     if (last) shed(x, y);
