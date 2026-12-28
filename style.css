@@ -7,14 +7,14 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/inter-regular.woff2") format("woff2");
+  src: url("/fonts/inter-regular-2.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/inter-light-2.woff2") format("woff2");
+  src: url("/fonts/inter-light-3.woff2") format("woff2");
   font-weight: 300;
   font-display: swap;
 }
@@ -419,25 +419,25 @@ html:has(.lost) {
   line-height: 1.45;
 }
 
-.about-privacy {
+/* Places in one corner, privacy in the other */
+.about-base {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
   font-weight: 400;
+}
+
+.about-base p {
   opacity: 0.6;
 }
 
-/* In the bottom left corner, level with the end of the columns */
-@media (min-width: 62.01rem) {
-  .about-details {
-    grid-template-rows: 1fr auto;
-    row-gap: 0;
-  }
+.about-base i {
+  margin: 0 0.3em;
+}
 
-  .about section {
-    grid-row: 1 / 3;
-  }
-
-  .about-privacy {
-    grid-area: 2 / 1;
-  }
+.about i {
+  font-style: normal;
 }
 
 .about h3 {
@@ -450,6 +450,16 @@ html:has(.lost) {
 .about ul {
   padding: 0;
   list-style: none;
+}
+
+/* The dots stand in a line of their own. */
+.about li {
+  display: grid;
+  grid-template-columns: 4.8em 1.2em 1fr;
+}
+
+.about li i {
+  font-weight: 400;
 }
 
 .about li strong {
@@ -475,8 +485,7 @@ html:has(.lost) {
     grid-template-columns: 1fr 1fr;
   }
 
-  .about-intro,
-  .about-privacy {
+  .about-intro {
     grid-column: 1 / -1;
   }
 }
@@ -737,7 +746,7 @@ a:focus-visible {
     animation: vanish 450ms var(--ease) forwards;
   }
 
-  .about[open] :is(h2 span, .about-statement p, .about-intro, section, .about-privacy) {
+  .about[open] :is(h2 span, .about-statement p, .about-intro, section, .about-base) {
     animation: arrive 1.2s var(--ease) backwards;
   }
 
@@ -747,7 +756,7 @@ a:focus-visible {
   .about[open] .about-intro { animation-delay: 0.75s; }
   .about[open] section:nth-of-type(1) { animation-delay: 0.87s; }
   .about[open] section:nth-of-type(2) { animation-delay: 0.99s; }
-  .about[open] .about-privacy { animation-delay: 1.11s; }
+  .about[open] .about-base { animation-delay: 1.11s; }
 }
 
 @keyframes vanish {
