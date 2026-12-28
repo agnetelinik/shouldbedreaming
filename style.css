@@ -506,7 +506,11 @@ html:has(.lost) {
 }
 
 .about li:lang(lt) {
-  grid-template-columns: 5.4em 1.2em 1fr;
+  grid-template-columns: 6.2em 1.2em 1fr;
+}
+
+.about-intro:lang(lt) {
+  text-wrap: balance;
 }
 
 .about li i {
@@ -523,6 +527,14 @@ html:has(.lost) {
 .about section p:not(.news-status) {
   font-size: 0.9375rem;
   line-height: 1.8;
+}
+
+/* Lithuanian runs longer in the middle column. */
+@media (min-width: 62.01rem) {
+  .about-details:lang(lt) {
+    grid-template-columns: 7fr 9fr 7fr;
+    column-gap: clamp(2rem, 4vw, 5rem);
+  }
 }
 
 @media (max-width: 75rem) {
