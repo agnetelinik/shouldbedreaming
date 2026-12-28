@@ -1,20 +1,20 @@
 @font-face {
   font-family: "Inter Display";
-  src: url("/fonts/inter-display-medium.woff2") format("woff2");
+  src: url("/fonts/inter-display-medium-2.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/inter-regular-2.woff2") format("woff2");
+  src: url("/fonts/inter-regular-3.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Inter";
-  src: url("/fonts/inter-light-3.woff2") format("woff2");
+  src: url("/fonts/inter-light-4.woff2") format("woff2");
   font-weight: 300;
   font-display: swap;
 }
@@ -425,15 +425,62 @@ html:has(.lost) {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  font-size: min(0.8125rem, 3.6vw);
   font-weight: 400;
 }
 
-.about-base p {
+.about-base p:not(.places),
+.places > * {
   opacity: 0.6;
 }
 
-.about-base i {
-  margin: 0 0.3em;
+.places {
+  display: flex;
+  white-space: nowrap;
+}
+
+.places i {
+  margin: 0 0.55em;
+}
+
+.places [data-name] {
+  display: grid;
+  justify-items: center;
+  transition: opacity 500ms var(--ease);
+}
+
+/* Holds room for the name in its other weight, so nothing moves on hover */
+.places [data-name]::before {
+  content: attr(data-name);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.places [data-name]::before,
+.places a:focus-visible {
+  font-family: "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.places a:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .places [data-name]:hover {
+    font-family: "Inter Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    opacity: 1;
+  }
+
+  .places [data-name]:hover::before {
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
 }
 
 .about i {
@@ -456,6 +503,10 @@ html:has(.lost) {
 .about li {
   display: grid;
   grid-template-columns: 4.8em 1.2em 1fr;
+}
+
+.about li:lang(lt) {
+  grid-template-columns: 5.4em 1.2em 1fr;
 }
 
 .about li i {

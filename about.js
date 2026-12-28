@@ -23,6 +23,12 @@
     about.close();
   }
 
+  // The language links arrive with the overlay already open.
+  if (location.hash === "#about") {
+    history.replaceState(null, "", location.pathname);
+    about.showModal();
+  }
+
   link.addEventListener("click", open);
   link.addEventListener("keydown", (event) => { if (event.key === " ") open(event); });
   about.querySelector(".about-close").addEventListener("click", close);

@@ -3,6 +3,15 @@
   const form = document.querySelector(".news");
   const field = form.elements.email;
   const status = form.querySelector(".news-status");
+  const text = document.documentElement.lang === "lt" ? {
+    check: "Patikrinkite adresą.",
+    thanks: "Ačiū. Susisieksime.",
+    failed: "Kažkas nepavyko. Bandykite dar kartą.",
+  } : {
+    check: "Please check the address.",
+    thanks: "Thank you. We’ll be in touch.",
+    failed: "Something went wrong. Please try again.",
+  };
   let sending = false;
 
   function say(message, state) {
@@ -18,7 +27,7 @@
     event.preventDefault();
     if (sending) return;
     if (!field.value.trim() || !field.validity.valid) {
-      say("Please check the address.", "error");
+      say(text.check, "error");
       field.focus();
       return;
     }
@@ -35,12 +44,12 @@
       });
       const { success } = await response.json();
       if (!response.ok || !success) throw new Error("Not accepted");
-      say("Thank you. We’ll be in touch.", "done");
+      say(text.thanks, "done");
       form.reset();
       field.blur();
       document.dispatchEvent(new CustomEvent("subscribed", { detail: form }));
     } catch {
-      say("Something went wrong. Please try again.", "error");
+      say(text.failed, "error");
     }
     sending = false;
   });
